@@ -6,10 +6,10 @@ queue_rules:
     queue_conditions:
       - "#approved-reviews-by>=1"
       - -label~=(do-not-merge)
-      - status-success=build
+      - check-success=build
       - "#changes-requested-reviews-by=0"
       - "#review-threads-unresolved=0"
-      - status-success=dependency-review
+      - check-success=dependency-review
     merge_method: squash
     commit_message_format:
       title: pr-title
@@ -22,9 +22,9 @@ pull_request_rules:
     conditions:
       - "#approved-reviews-by>=1"
       - -label~=(do-not-merge)
-      - status-success=build
+      - check-success=build
       - "#changes-requested-reviews-by=0"
       - "#review-threads-unresolved=0"
-      - status-success=dependency-review
+      - check-success=dependency-review
 merge_queue:
   max_parallel_checks: 1
